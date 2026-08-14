@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <p class="eyebrow">projects/</p>
+        <h1>Projects</h1>
+
+        {% if projects %}
+        <div class="card-grid">
+            {% for project in projects %}
+                <article class="card">
+                    {% if project.thumbnail %}
+                        <img class="card__thumb" src="{{ project.thumbnail.url }}" alt="{{ project.title }}">
+                    {% endif %}
+                    <div class="card__body">
+                        <h3 class="card__title"><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h3>
+                        <p class="card__summary">{{ project.summary }}</p>
+                        {% if project.technologies.all %}
+                        <div class="tag-row">
+                            {% for tech in project.technologies.all %}<span class="tag">{{ tech.name }}</span>{% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            No projects yet. Add one in the Django admin at /admin/projects/project/add/.
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

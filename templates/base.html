@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Portfolio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="scanline-overlay" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <div class="topbar__inner">
+            <a href="{% url 'core:home' %}" class="brand">
+                <span class="brand__dot"></span>
+                <span class="brand__text">~/portfolio</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav" id="siteNav">
+                <a href="{% url 'core:home' %}" class="nav__link{% if request.resolver_match.url_name == 'home' %} is-active{% endif %}">home</a>
+                <a href="{% url 'core:about' %}" class="nav__link{% if request.resolver_match.url_name == 'about' %} is-active{% endif %}">about</a>
+                <a href="{% url 'projects:project_list' %}" class="nav__link{% if request.resolver_match.app_name == 'projects' %} is-active{% endif %}">projects</a>
+                <a href="{% url 'blog:post_list' %}" class="nav__link{% if request.resolver_match.app_name == 'blog' %} is-active{% endif %}">blog</a>
+                <a href="{% url 'core:contact' %}" class="nav__link nav__link--cta{% if request.resolver_match.url_name == 'contact' %} is-active{% endif %}">contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message message--{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <span class="footer__line">// built with Django</span>
+            <span class="footer__line">&copy; {% now "Y" %} {% block footer_name %}Your Name{% endblock %}</span>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

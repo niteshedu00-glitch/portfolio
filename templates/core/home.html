@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{% if profile %}{{ profile.name }}{% else %}Portfolio{% endif %}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="terminal">
+            <div class="terminal__bar">
+                <span class="terminal__dot terminal__dot--red"></span>
+                <span class="terminal__dot terminal__dot--yellow"></span>
+                <span class="terminal__dot terminal__dot--green"></span>
+            </div>
+            <div class="terminal__body">
+                <div class="terminal__line"><span class="terminal__prompt">$</span> whoami</div>
+                <div class="terminal__line">{% if profile %}{{ profile.name }}{% else %}your_name{% endif %}<span class="terminal__cursor"></span></div>
+            </div>
+        </div>
+
+        <h1 class="hero__name">{% if profile %}{{ profile.name }}{% else %}Your Name{% endif %}</h1>
+        <p class="hero__tagline">{% if profile %}{{ profile.tagline }}{% else %}Add a tagline in the admin{% endif %}</p>
+        <p class="hero__bio">{% if profile %}{{ profile.bio|truncatewords:40 }}{% else %}Fill in your Profile in the Django admin to see your bio here.{% endif %}</p>
+
+        <div class="btn-row">
+            <a href="{% url 'projects:project_list' %}" class="btn btn--primary">view_projects()</a>
+            {% if profile and profile.resume %}
+                <a href="{{ profile.resume.url }}" class="btn btn--ghost" download>download_resume()</a>
+            {% endif %}
+            <a href="{% url 'core:contact' %}" class="btn btn--ghost">get_in_touch()</a>
+        </div>
+    </div>
+</section>
+
+{% if skills %}
+<section class="section section--tight">
+    <div class="container">
+        <p class="eyebrow">skills.js</p>
+        <div class="skills-array">
+            <span class="skills-array__label">const</span> skills <span class="skills-array__punct">=</span> [<br>
+            {% for skill in skills %}&nbsp;&nbsp;<span class="skill-chip">"{{ skill.name }}"</span><br>{% endfor %}
+            ]<span class="skills-array__punct">;</span>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if featured_projects %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <p class="eyebrow">featured work</p>
+            <h2>Projects</h2>
+        </div>
+        <div class="card-grid">
+            {% for project in featured_projects %}
+                <article class="card">
+                    {% if project.thumbnail %}
+                        <img class="card__thumb" src="{{ project.thumbnail.url }}" alt="{{ project.title }}">
+                    {% endif %}
+                    <div class="card__body">
+                        <h3 class="card__title"><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h3>
+                        <p class="card__summary">{{ project.summary }}</p>
+                        {% if project.technologies.all %}
+                        <div class="tag-row">
+                            {% for tech in project.technologies.all %}<span class="tag">{{ tech.name }}</span>{% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if latest_posts %}
+<section class="section section--tight">
+    <div class="container">
+        <div class="section-header">
+            <p class="eyebrow">from the blog</p>
+            <h2>Latest posts</h2>
+        </div>
+        <div class="card-grid">
+            {% for post in latest_posts %}
+                <article class="card">
+                    <div class="card__body">
+                        <h3 class="card__title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+                        <p class="card__summary">{{ post.excerpt|default:post.content|truncatewords:20 }}</p>
+                        <p class="card__meta">{{ post.published_at|date:"M d, Y" }}</p>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

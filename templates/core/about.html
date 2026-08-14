@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <p class="eyebrow">about.md</p>
+        <h1>About Me</h1>
+
+        {% if profile %}
+        <div class="about-grid">
+            {% if profile.profile_photo %}
+                <img class="about-photo" src="{{ profile.profile_photo.url }}" alt="{{ profile.name }}">
+            {% endif %}
+            <div>
+                <h2>{{ profile.name }}</h2>
+                <p class="hero__tagline">{{ profile.tagline }}</p>
+                <p>{{ profile.bio|linebreaks }}</p>
+                {% if profile.location %}<p class="card__meta">{{ profile.location }}</p>{% endif %}
+
+                <div class="social-row">
+                    {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener">github</a>{% endif %}
+                    {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">linkedin</a>{% endif %}
+                    {% if profile.twitter_url %}<a href="{{ profile.twitter_url }}" target="_blank" rel="noopener">twitter</a>{% endif %}
+                    <a href="mailto:{{ profile.email }}">email</a>
+                </div>
+
+                {% if profile.resume %}
+                    <div class="btn-row" style="margin-top: 24px;">
+                        <a href="{{ profile.resume.url }}" class="btn btn--primary" download>download_resume()</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            No profile set up yet. Add one in the Django admin at /admin/core/profile/.
+        </div>
+        {% endif %}
+
+        {% if skills %}
+        <div style="margin-top: 56px;">
+            <p class="eyebrow">skills.js</p>
+            <div class="skills-array">
+                <span class="skills-array__label">const</span> skills <span class="skills-array__punct">=</span> [<br>
+                {% for skill in skills %}&nbsp;&nbsp;<span class="skill-chip">"{{ skill.name }}"</span><br>{% endfor %}
+                ]<span class="skills-array__punct">;</span>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
